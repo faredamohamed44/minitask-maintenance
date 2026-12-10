@@ -21,6 +21,14 @@ def remove_task(tasks, title):
     return True
 
 
+def search_tasks(tasks, keyword):
+    return [
+        task for task in tasks
+        if keyword.lower() in task.lower()
+    ]
+
+
+
 if __name__ == "__main__":
     tasks = []
 
