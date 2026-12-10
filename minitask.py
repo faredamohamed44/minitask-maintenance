@@ -1,17 +1,35 @@
 
+
 def add_task(tasks, title):
-    tasks.append(title)
+    if not title.strip():
+        raise ValueError("Task title cannot be empty")
+
+    tasks.append(title.strip())
     return tasks
+
 
 
 def count_tasks(tasks):
     return len(tasks)
 
 
+def remove_task(tasks, title):
+    if title not in tasks:
+        return False
+
+    tasks.remove(title)
+    return True
+
+
 if __name__ == "__main__":
     tasks = []
 
     add_task(tasks, "Read chapter 1")
+    add_task(tasks, "Practice Python")
 
     print(tasks)
     print("Task count:", count_tasks(tasks))
+
+    remove_task(tasks, "Read chapter 1")
+
+    print("After removing:", tasks)
