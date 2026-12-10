@@ -36,7 +36,7 @@ if __name__ == "__main__":
     add_task(tasks, "Practice Python")
 
     print(tasks)
-    print("Task count:", count_tasks(tasks))
+    print("Tasks number:", count_tasks(tasks))
 
     remove_task(tasks, "Read chapter 1")
 
