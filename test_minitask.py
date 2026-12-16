@@ -150,3 +150,22 @@ def test_search_tasks_returns_all_matching_tasks():
         "Read Python documentation"
     ]
 
+
+
+def test_remove_missing_task_returns_false():
+    tasks = ["Read"]
+
+    result = remove_task(tasks, "Practice")
+
+    assert result is False
+    assert tasks == ["Read"]
+
+
+def test_remove_existing_task_removes_it_and_returns_true():
+    tasks = ["Read", "Practice"]
+
+    result = remove_task(tasks, "Practice")
+
+    assert result is True
+    assert tasks == ["Read"]
+
