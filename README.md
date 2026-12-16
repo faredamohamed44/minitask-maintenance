@@ -4,12 +4,13 @@
 
 MiniTask is a simple Python-based task management application that allows users to manage their daily tasks through basic task operations.
 
-The project was developed to practice Python programming, software testing, and Git version control.
+The project was developed to practice Python programming, software testing, Git version control, and GitHub collaboration.
 
 ## 2. Features
 
 - Add new tasks.
 - Validate task titles.
+- Reject duplicate task titles.
 - Remove existing tasks.
 - Count the total number of tasks.
 - Search for tasks using keywords.
@@ -21,12 +22,18 @@ The project was developed to practice Python programming, software testing, and 
 - PyTest
 - Git
 - Git Branching and Merging
+- GitHub (Issues and Pull Requests)
 
 ## 4. Project Structure
 
 ```text
 MiniTask/
 │
+├── .github/
+│   └── pull_request_template.md
+├── docs/
+│   ├── bug-report-remove-missing-task.md
+│   └── pull-request-1.md
 ├── minitask.py
 ├── test_minitask.py
 ├── .gitignore
@@ -58,16 +65,18 @@ python -m pytest -v
 
 The project includes automated tests using PyTest.
 
-**Final Test Result: 19 Passed**
+**Final Test Result: 24 Passed**
 
 The tests cover:
 - Adding tasks.
 - Validating task titles.
+- Rejecting duplicate task titles.
 - Removing tasks.
 - Counting tasks.
 - Searching tasks.
 - Empty and invalid inputs.
 - Case-insensitive searching.
+- Regression tests for the `remove_task` defect.
 
 ## 9. Git Workflow
 
@@ -76,8 +85,10 @@ The project uses feature branches to organize development:
 - `feature/task-search`
 - `feature/task-message`
 - `feature/pytest-testing`
+- `fix/remove-missing-task`
+- `feature/reject-duplicate-tasks`
 
-All completed features were merged into the `main` branch.
+All completed features and fixes were merged into the `main` branch.
 
 Merge conflicts were also resolved during development.
 
@@ -85,21 +96,24 @@ Merge conflicts were also resolved during development.
 
 The project has successfully passed its final automated tests and Git review.
 
+## 11. Bug Fix Workflow (Week 7)
 
-## 7. Bug Fix Workflow (Week 7)
+A defect in `remove_task` (it returned `True` for a missing task) was handled with a disciplined bug-fix cycle:
 
-A defect in `remove_task` (returned `True` for a missing task) was reproduced with a failing test, fixed with the smallest change, and covered by regression tests.
+1. Reproduce the defect.
+2. Write a test that fails because of the defect.
+3. Fix the code with the smallest change.
+4. Run the new test and the full test suite.
+5. Commit the fix and the regression tests.
+
+Result: before the fix 3 tests failed, after the fix all tests passed.
 Details: `docs/bug-report-remove-missing-task.md`.
 
-## 8. GitHub Workflow (Week 8)
+## 12. GitHub Workflow (Week 8)
 
-- Issue #1: Reject duplicate task titles
-- Branch: `feature/reject-duplicate-tasks`
-- Pull Request #2 with a description and review comments
-- The PR was merged into `main` and closed the issue automatically
+- Issue #1: Reject duplicate task titles.
+- Branch: `feature/reject-duplicate-tasks`.
+- Pull Request #2 with a description and review comments.
+- The PR was merged into `main` and closed the issue automatically.
 
-Run tests with:
-
-    python -m pytest -v
-
-Current result: 24 passed.
+Pull request details: `docs/pull-request-1.md`.
