@@ -169,3 +169,30 @@ def test_remove_existing_task_removes_it_and_returns_true():
     assert result is True
     assert tasks == ["Read"]
 
+
+# Week 8: Feature tests (Issue #1 - Reject duplicate task titles)
+
+def test_add_task_rejects_duplicate_title():
+    tasks = ["Read"]
+
+    with pytest.raises(ValueError, match="already exists"):
+        add_task(tasks, "Read")
+
+    assert tasks == ["Read"]
+
+
+def test_add_task_rejects_duplicate_title_after_trimming():
+    tasks = ["Read"]
+
+    with pytest.raises(ValueError):
+        add_task(tasks, "  Read  ")
+
+    assert tasks == ["Read"]
+
+
+def test_add_task_allows_different_title():
+    tasks = ["Read"]
+
+    add_task(tasks, "Practice")
+
+    assert tasks == ["Read", "Practice"]

@@ -1,10 +1,15 @@
 
 
 def add_task(tasks, title):
-    if not title.strip():
+    clean_title = title.strip()
+
+    if not clean_title:
         raise ValueError("Task title cannot be empty")
 
-    tasks.append(title.strip())
+    if clean_title in tasks:
+        raise ValueError("Task already exists")
+
+    tasks.append(clean_title)
     return tasks
 
 
