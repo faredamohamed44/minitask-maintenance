@@ -84,3 +84,22 @@ Merge conflicts were also resolved during development.
 ## 10. Project Status
 
 The project has successfully passed its final automated tests and Git review.
+
+
+## 7. Bug Fix Workflow (Week 7)
+
+A defect in `remove_task` (returned `True` for a missing task) was reproduced with a failing test, fixed with the smallest change, and covered by regression tests.
+Details: `docs/bug-report-remove-missing-task.md`.
+
+## 8. GitHub Workflow (Week 8)
+
+- Issue #1: Reject duplicate task titles
+- Branch: `feature/reject-duplicate-tasks`
+- Pull Request #2 with a description and review comments
+- The PR was merged into `main` and closed the issue automatically
+
+Run tests with:
+
+    python -m pytest -v
+
+Current result: 24 passed.
